@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UML Deployment Diagram — AWS ETL Pipeline</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#111a33;
+      --text:#e8ecff;
+      --muted:#b8c0ff;
+      --stroke:#6e7cff;
+      --accent:#7bf1a8;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 700px at 30% 10%, #1a2a6c55, transparent 60%),
+                  radial-gradient(900px 500px at 70% 60%, #1f8a7050, transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px 28px 10px;
+    }
+    h1{margin:0 0 6px; font-size:22px;}
+    p{margin:0; color:var(--muted); font-size:14px; line-height:1.45; max-width:1000px;}
+    .wrap{max-width:1200px;margin:0 auto;padding:16px 28px 34px;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+      background: rgba(255,255,255,.03);
+    }
+    .title{font-weight:600;font-size:14px;}
+    .meta{font-family:var(--mono); font-size:12px; color:rgba(232,236,255,.75); text-align:right;}
+    .notes{padding:14px 16px 16px; font-size:13px; line-height:1.55; color:rgba(232,236,255,.86);}
+    .notes code{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border-radius:8px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    svg text{font-family:var(--sans);}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UML Deployment Diagram — AWS ETL Pipeline</h1>
+    <p>
+      This deployment diagram shows the cloud nodes (AWS services), deployed artifacts (Lambda functions, Glue job script),
+      execution roles, and network relationships (S3 event notifications, Glue API calls, webhook POST to Teams).
+    </p>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="title">Deployment View (Nodes + Artifacts + Connections)</div>
+          <div style="color:rgba(232,236,255,.70);font-size:12px;margin-top:2px">
+            UML stereotypes used: &laquo;cloud&raquo;, &laquo;node&raquo;, &laquo;artifact&raquo;
+          </div>
+        </div>
+        <div class="meta">
+          Region: us-east-1<br/>
+          Bucket: cc-bigbucket-assigment2
+        </div>
+      </div>
+
+      <svg viewBox="0 0 1200 680" width="100%" height="auto" style="display:block;background:rgba(0,0,0,.12)">
+        <defs>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="rgba(0,0,0,.35)"/>
+          </filter>
+          <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+            <path d="M 0 0 L 14 7 L 0 14 z" fill="rgba(110,124,255,.95)"/>
+          </marker>
+          <style>
+            .cloud{fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.18); stroke-width:2; rx:26; filter:url(#shadow);}
+            .node{fill:rgba(17,26,51,.62); stroke:rgba(255,255,255,.16); stroke-width:1.6; rx:18; filter:url(#shadow);}
+            .artifact{fill:rgba(0,0,0,.22); stroke:rgba(255,255,255,.14); stroke-width:1.2; rx:12;}
+            .lbl{fill:rgba(232,236,255,.92); font-size:16px; font-weight:650;}
+            .sub{fill:rgba(232,236,255,.74); font-size:12.5px;}
+            .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+            .line{stroke:rgba(110,124,255,.92); stroke-width:3.0; fill:none; marker-end:url(#arrow);}
+            .lineDash{stroke:rgba(110,124,255,.65); stroke-width:2.5; fill:none; stroke-dasharray:8 6; marker-end:url(#arrow);}
+            .note{fill:rgba(232,236,255,.70); font-size:12px;}
+          </style>
+        </defs>
+
+        <!-- AWS Cloud boundary -->
+        <rect class="cloud" x="50" y="40" width="1100" height="560"/>
+        <text class="lbl" x="80" y="80">«cloud» AWS Cloud</text>
+        <text class="sub mono" x="260" y="80">Region: us-east-1</text>
+
+        <!-- S3 node -->
+        <rect class="node" x="90" y="115" width="330" height="210"/>
+        <text class="lbl" x="115" y="150">«node» Amazon S3</text>
+        <text class="sub mono" x="115" y="175">Bucket: cc-bigbucket-assigment2</text>
+
+        <rect class="artifact" x="115" y="195" width="280" height="34"/>
+        <text class="sub mono" x="130" y="217">«artifact» raw/*.csv</text>
+
+        <rect class="artifact" x="115" y="235" width="280" height="34"/>
+        <text class="sub mono" x="130" y="257">«artifact» harmonized/latest/*.json</text>
+
+        <rect class="artifact" x="115" y="275" width="280" height="34"/>
+        <text class="sub mono" x="130" y="297">«artifact» harmonized/by-timestamp/&lt;ts&gt;/*.json</text>
+
+        <rect class="artifact" x="115" y="315" width="280" height="34"/>
+        <text class="sub mono" x="130" y="337">«artifact» harmonized/_status/run-*.json</text>
+
+        <!-- Lambda node (start-glue) -->
+        <rect class="node" x="470" y="115" width="320" height="210"/>
+        <text class="lbl" x="495" y="150">«node» AWS Lambda</text>
+        <text class="sub mono" x="495" y="175">«artifact» p2-start-glue</text>
+        <text class="sub" x="495" y="200">Runtime: Python 3.11</text>
+        <text class="sub" x="495" y="224">Role: LambdaStartGlueRole</text>
+        <text class="sub" x="495" y="248">Policy:</text>
+        <text class="sub mono" x="545" y="248">glue:StartJobRun</text>
+        <text class="sub" x="495" y="272">Env:</text>
+        <text class="sub mono" x="535" y="272">GLUE_JOB_NAME, OUT_PREFIX, BUCKET_NAME</text>
+
+        <!-- Glue node -->
+        <rect class="node" x="840" y="115" width="280" height="210"/>
+        <text class="lbl" x="865" y="150">«node» AWS Glue</text>
+        <text class="sub mono" x="865" y="175">«artifact» p2-etl-harmonize</text>
+        <text class="sub" x="865" y="200">Runtime: Spark (Python ETL script)</text>
+        <text class="sub" x="865" y="224">Role: GlueP2Role</text>
+        <text class="sub" x="865" y="248">Policies:</text>
+        <text class="sub mono" x="930" y="248">s3:GetObject raw/*</text>
+        <text class="sub mono" x="930" y="272">s3:PutObject harmonized/*</text>
+
+        <!-- CloudWatch node -->
+        <rect class="node" x="90" y="370" width="480" height="190"/>
+        <text class="lbl" x="115" y="405">«node» Amazon CloudWatch</text>
+        <text class="sub" x="115" y="430">Log groups for observability and evidence</text>
+        <rect class="artifact" x="115" y="450" width="420" height="34"/>
+        <text class="sub mono" x="130" y="472">«artifact» /aws/lambda/p2-start-glue</text>
+
+        <rect class="artifact" x="115" y="490" width="420" height="34"/>
+        <text class="sub mono" x="130" y="512">«artifact» /aws/lambda/p2-notify-teams</text>
+
+        <rect class="artifact" x="115" y="530" width="420" height="34"/>
+        <text class="sub mono" x="130" y="552">«artifact» Glue job run logs (CloudWatch)</text>
+
+        <!-- Lambda node (notify-teams) -->
+        <rect class="node" x="620" y="370" width="320" height="190"/>
+        <text class="lbl" x="645" y="405">«node» AWS Lambda</text>
+        <text class="sub mono" x="645" y="430">«artifact» p2-notify-teams</text>
+        <text class="sub" x="645" y="454">Runtime: Python 3.11</text>
+        <text class="sub" x="645" y="478">Role: LambdaNotifyTeamsRole</text>
+        <text class="sub" x="645" y="502">Policy:</text>
+        <text class="sub mono" x="705" y="502">s3:GetObject harmonized/_status/*</text>
+        <text class="sub" x="645" y="526">Env:</text>
+        <text class="sub mono" x="685" y="526">TEAMS_WEBHOOK_URL</text>
+
+        <!-- External Teams node (outside AWS cloud boundary) -->
+        <rect class="node" x="840" y="625" width="310" height="40"/>
+        <text class="lbl" x="865" y="653">«node» Microsoft Teams (External)</text>
+
+        <!-- Connections -->
+        <!-- S3 -> Lambda start-glue (event notification) -->
+        <path class="line" d="M 420 210 C 445 210, 450 210, 470 210"/>
+        <text class="note" x="300" y="198">S3 Event: ObjectCreated (raw/*.csv)</text>
+
+        <!-- Lambda start-glue -> Glue (API call) -->
+        <path class="line" d="M 790 230 C 815 230, 820 230, 840 230"/>
+        <text class="note" x="675" y="218">API call: StartJobRun</text>
+
+        <!-- Glue -> S3 (read/write) -->
+        <path class="lineDash" d="M 980 325 C 980 355, 255 355, 255 325"/>
+        <text class="note" x="610" y="350">Read raw/* and write harmonized/*</text>
+
+        <!-- S3 status -> Lambda notify -->
+        <path class="line" d="M 420 325 C 520 345, 540 410, 620 450"/>
+        <text class="note" x="420" y="390">S3 Event: ObjectCreated (harmonized/_status/*.json)</text>
+
+        <!-- Lambda notify -> Teams (webhook POST) -->
+        <path class="line" d="M 780 560 C 820 590, 900 610, 995 625"/>
+        <text class="note" x="820" y="600">HTTPS POST: Teams Incoming Webhook</text>
+
+        <!-- Logging to CloudWatch -->
+        <path class="lineDash" d="M 560 325 C 520 340, 430 360, 330 370"/>
+        <text class="note" x="365" y="346">Logs</text>
+
+        <path class="lineDash" d="M 860 325 C 700 345, 520 355, 410 370"/>
+        <text class="note" x="540" y="332">Glue logs</text>
+
+        <path class="lineDash" d="M 780 370 C 700 370, 650 370, 570 370"/>
+        <text class="note" x="650" y="362">Logs</text>
+      </svg>
+
+      <div class="notes">
+        <strong>Diagram notes</strong>
+        <ul>
+          <li><code>p2-start-glue</code> is the orchestration function: it receives an S3 event and starts Glue with dynamic arguments.</li>
+          <li><code>p2-etl-harmonize</code> is the ETL job: it reads the uploaded CSV, validates, transforms, and writes per-device JSON outputs.</li>
+          <li><code>p2-notify-teams</code> is the notification function: it reads the Glue status artifact and sends a Teams message.</li>
+          <li>CloudWatch stores logs for both Lambda functions and Glue job runs (used for monitoring and proof).</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

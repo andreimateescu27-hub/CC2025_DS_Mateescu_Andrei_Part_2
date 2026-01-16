@@ -1,0 +1,39 @@
+{
+  "device_id": "E8",
+  "generation_timestamp": "20260115T232451Z",
+  "time_window": {
+    "from": "2025-11-07T06:00:00Z",
+    "to": "2025-11-07T06:15:00Z"
+  },
+  "records": [
+    {
+      "timestamp": "2025-11-07T06:15:00Z",
+      "kwh": "2.15",
+      "location": "Craiova"
+    },
+    {
+      "timestamp": "2025-11-07T06:00:00Z",
+      "kwh": "4.10",
+      "location": "Craiova"
+    },
+    {
+      "timestamp": "2025-11-07T06:05:00Z",
+      "kwh": "3.95",
+      "location": "Craiova"
+    },
+    {
+      "timestamp": "2025-11-07T06:10:00Z",
+      "kwh": "2.25",
+      "location": "Craiova"
+    },
+    {
+      "timestamp": "2025-11-07T06:15:00Z",
+      "kwh": "5.15",
+      "location": "Craiova"
+    }
+  ],
+  "summary": {
+    "total_kwh": 17.6,
+    "avg_kwh": 3.5200000000000005
+  }
+}
