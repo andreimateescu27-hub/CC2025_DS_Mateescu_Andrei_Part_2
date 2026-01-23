@@ -1,0 +1,11 @@
+version: 1.0
+runtime: nodejs18
+build:
+  commands:
+    build:
+      - cd backend
+      - npm ci
+run:
+  command: cd backend && npm start
+  network:
+    port: 3001
